@@ -223,16 +223,14 @@ print("=" * 50)
 
 ## 6. Agent 协作与代码维护要求
 
-1. **严禁使用 Git 相关命令（No Git Rule）**：
-   - 严禁调用任何 `git` 命令（包括但不限于 `git status`, `git log`, `git diff`, `git commit`, `git checkout`, `git push` 等）。所有文件读写、对比与检查工作仅限通过文件系统与代码编辑工具完成。
-2. **外科手术式修改（Surgical Changes）**：
+1. **外科手术式修改（Surgical Changes）**：
    - 修复或更新特定实验计算逻辑时，仅修改目标 Notebook 对应的单元格，严禁无故重构、重命名或格式化其他无关实验文件。
-3. **向后兼容（Backward Compatibility）**：
+2. **向后兼容（Backward Compatibility）**：
    - `python.utils` 为所有 Notebook 的核心底层依赖，修改 `utils` 内的任何函数签名或修约逻辑前，必须确保现有全部 Notebook 的调用兼容性。
-4. **无多余抽象（Simplicity First）**：
+3. **无多余抽象（Simplicity First）**：
    - 保持工具函数纯净无副作用，Notebook 内优先采用直观的顺序式或轻量级函数式数据处理流程，不引入复杂的面向对象设计或冗余类封装。
-5. **非阻塞式数据配置（Non-Blocking Notebook Execution）**：
+4. **非阻塞式数据配置（Non-Blocking Notebook Execution）**：
    - 在 Jupyter Notebook 中，优先将原始测量数据作为 `Decimal` 列表/元组直接定义在数据输入单元格内，方便用户直接修改并一键运行全部单元格，避免在 Notebook 中使用阻塞式的 `input()` 弹窗。
-6. **成品纯净性原则（No Agent Confusion in Production Artifacts）**：
+5. **成品纯净性原则（No Agent Confusion in Production Artifacts）**：
    - **严禁**将 Agent 思考过程中产生的试错、争论、反面教材或“方案一 vs 方案二”的混乱对比写入用户的实验 Notebook 成品中。
    - 交付的 Notebook 即为最终标准实验报告，必须通篇保持公式准确、逻辑唯一、排版整洁。
