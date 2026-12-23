@@ -233,5 +233,6 @@ print("=" * 50)
    - 在 Jupyter Notebook 中，优先将原始测量数据作为 `Decimal` 列表/元组直接定义在数据输入单元格内，方便用户直接修改并一键运行全部单元格，避免在 Notebook 中使用阻塞式的 `input()` 弹窗。
 5. **成品纯净性原则（No Agent Confusion in Production Artifacts）**：
    - **严禁**将 Agent 思考过程中产生的试错、争论、反面教材或“方案一 vs 方案二”的混乱对比写入用户的实验 Notebook 成品中。
+   - **严禁在 Notebook Markdown 正文中自夸或复述实现规范**：禁止出现“严格遵循 `python.utils` 全链路 `Decimal` 高精度计算与‘四舍六入五凑偶’科学修约规范”“调用 `scientific_round` 执行……”等面向开发者的套话；这些规范只需在代码中默默落实，正文只写实验内容、物理原理、数据处理说明与结果。
    - 交付的 Notebook 即为最终标准实验报告，必须通篇保持公式准确、逻辑唯一、排版整洁。
 6. 实验结果分析与讨论，只需要写约400字即可。
