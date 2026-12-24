@@ -190,6 +190,19 @@ from python.utils import (
 3. **多工况均值评定标准**：
    - 统一采用直接统计评定 $u = u_A = s/\sqrt{n}$，调用 `scientific_round` 将均值末位与 $u_A$ 末位对齐。
 
+### 4.6 静态类型检查与 PEP 8 规范（PyCharm 零告警）
+1. **`Decimal` 求和与函数类型注解**：
+   - 使用 `sum(...)` 累加 `Decimal` 序列时，必须显式指定起始值 `Decimal("0")`（如 `sum((x**2 for x in x_list), Decimal("0"))`），避免类型检查器将结果推断为 `Decimal | int | Unknown` 并报错“不支持格式规范”。
+   - `python/utils/` 工具函数及 Notebook 辅助函数必须标注完整的参数与返回类型（如 `-> Decimal`、`-> tuple[Decimal, Decimal, Decimal]`），杜绝 `UnsafeUnion` 与 `_T` 告警。
+2. **空列表累加器显式标注类型**：
+   - 在 Notebook 中初始化用于收集 `Decimal` 数据的空列表时，必须标注 `list[Decimal]`（如 `t1_B_mT: list[Decimal] = []`），避免后续 `min()`、`max()`、索引取值或算术运算丢失类型。
+   - 与 `min()` / `max()` 等结果做混合运算时，使用 `Decimal("...")` 而非裸整数（如 `Decimal("150") - min(uniform_pts)`）。
+3. **命名小写化与 Notebook 作用域隔离**：
+   - 函数名与形参名一律使用小写蛇形命名（如 `solenoid_center_b_t`、`i_m_a`、`pos_mm`），避免单位大写后缀（如 `_B_T`、`_A`）触发 PEP 8 “函数/实参名称应小写”告警。
+   - Jupyter Notebook 所有单元格共享全局作用域，辅助函数参数名不得与单元格顶层循环变量重名（例如避免同时使用 `v1..v4`、`x_mm`）。
+4. **绘图接口参数类型**：
+   - `plt.tight_layout(rect=(...))` 等要求元组签名的 `matplotlib` 参数必须传入 `tuple`，禁止传入 `list`。
+
 ---
 
 ## 5. Notebook 实验编写标准模板

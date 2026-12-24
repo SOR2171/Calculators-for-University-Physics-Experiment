@@ -1,7 +1,7 @@
 import math
 from decimal import Decimal
 
-def calculate_stats(data_list, delta_inst):
+def calculate_stats(data_list, delta_inst) -> tuple[Decimal, Decimal, Decimal, Decimal, Decimal]:
     """
     计算一组数据的平均值、A类、B类及合成不确定度。
     支持输入 list of Decimal 或 list of float/str/int。
@@ -10,10 +10,10 @@ def calculate_stats(data_list, delta_inst):
     """
     n = len(data_list)
     decimal_data = [Decimal(str(x)) for x in data_list]
-    mean = sum(decimal_data) / Decimal(n)
+    mean = sum(decimal_data, Decimal("0")) / Decimal(n)
     
     if n > 1:
-        variance = sum((x - mean)**2 for x in decimal_data) / Decimal(n - 1)
+        variance = sum(((x - mean)**2 for x in decimal_data), Decimal("0")) / Decimal(n - 1)
         s = Decimal(str(math.sqrt(float(variance))))
         u_a = s / Decimal(str(math.sqrt(n)))
     else:
@@ -25,7 +25,7 @@ def calculate_stats(data_list, delta_inst):
     
     return mean, u_combined, u_a, u_b, s
 
-def linear_regression(x_list, y_list):
+def linear_regression(x_list, y_list) -> tuple[Decimal, Decimal, Decimal, Decimal]:
     """
     最小二乘法线性回归: y = k·x + b
     返回: (k, b, r, u_k)
@@ -36,12 +36,12 @@ def linear_regression(x_list, y_list):
     x_dec = [Decimal(str(x)) for x in x_list]
     y_dec = [Decimal(str(y)) for y in y_list]
     
-    x_mean = sum(x_dec) / Decimal(n)
-    y_mean = sum(y_dec) / Decimal(n)
+    x_mean = sum(x_dec, Decimal("0")) / Decimal(n)
+    y_mean = sum(y_dec, Decimal("0")) / Decimal(n)
     
-    L_xx = sum((x - x_mean)**2 for x in x_dec)
-    L_yy = sum((y - y_mean)**2 for y in y_dec)
-    L_xy = sum((x_dec[i] - x_mean) * (y_dec[i] - y_mean) for i in range(n))
+    L_xx = sum(((x - x_mean)**2 for x in x_dec), Decimal("0"))
+    L_yy = sum(((y - y_mean)**2 for y in y_dec), Decimal("0"))
+    L_xy = sum(((x_dec[i] - x_mean) * (y_dec[i] - y_mean) for i in range(n)), Decimal("0"))
     
     k = L_xy / L_xx if L_xx != 0 else Decimal("0")
     b = y_mean - k * x_mean
